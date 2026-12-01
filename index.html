@@ -38,11 +38,12 @@ table{border-collapse:collapse;width:100%;font-size:.88rem}td,th{border:1px soli
 .cf{position:fixed;width:8px;height:8px;border-radius:2px;pointer-events:none;z-index:20;animation:cf .9s ease-out forwards}@keyframes cf{to{transform:translate(var(--dx),var(--dy)) rotate(360deg);opacity:0}}
 .ts{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:999px;z-index:30;font-weight:600;animation:pop .25s}@keyframes pop{from{transform:translateX(-50%) scale(.8);opacity:0}}
 .fl text{fill:var(--ink);font-size:12px;text-anchor:middle;dominant-baseline:central}.fl .s{fill:var(--cd);stroke:var(--ink);stroke-width:1.6}.fl .dc{fill:var(--ab)}.fl .a{stroke:var(--ink);stroke-width:1.6;fill:none}.fl .l{fill:var(--ac);font-weight:700}.sy *{fill:var(--ab);stroke:var(--ac);stroke-width:2}.sy path{fill:none}.two{display:flex;gap:14px;flex-wrap:wrap;align-items:flex-start}.two svg{max-width:300px;width:100%;height:auto}.two pre{flex:1 1 220px}
+.fq .fl{width:100%;max-width:340px;height:auto;display:block;margin:8px auto}.fq .fl .dt{font-size:11px}.fq .fl .l{font-size:11px}.fq .fl .mk,.fq .fl .dot{fill:var(--ink)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
-<nav aria-label="Menu utama"><b>KKA Hub</b><a href="#beranda">Beranda</a><a href="#materi">Materi</a><a href="#lab">Laboratorium</a><a href="#latihan">Latihan</a><a href="#video">Video</a><a href="#ujian">Simulasi Ujian</a></nav>
+<nav aria-label="Menu utama"><b>KKA Hub</b><a href="#beranda">Beranda</a><a href="#materi">Materi</a><a href="#lab">Laboratorium</a><a href="#latihan">Latihan</a><a href="#video">Video</a><a href="#ujian">Simulasi Ujian</a><a href="#flow">Sim. Flowchart</a></nav>
 <main id="main"></main>
 <script>
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -234,9 +235,9 @@ const l=h('input',{type:'text',value:'7,3,9,2'});l.setAttribute('aria-label','da
 const t2=()=>{const a=l.value.split(',').map(x=>parseFloat(x)).filter(x=>!isNaN(x)).slice(0,15);if(!a.length){w2.textContent='Masukkan angka dipisah koma.';return}let mn=a[0],mx=a[0],rows='';a.forEach(v=>{if(v<mn)mn=v;if(v>mx)mx=v;rows+='<tr><td>'+v+'</td><td>'+mn+'</td><td>'+mx+'</td></tr>'});w2.innerHTML='<table><tr><th>Data</th><th>min</th><th>max</th></tr>'+rows+'</table>'};l.oninput=t2;r.append(l,w2);t2()}
 function latihan(r){r.append(h('h1',{textContent:'Latihan'}),h('p',{className:'mu',textContent:'Pilih modul dan submateri yang ingin dilatih.'}));let m=-1,sb=-1;const t1=h('div',{className:'tabs'}),t2=h('div',{className:'tabs',style:'margin-top:8px'}),info=h('p',{className:'mu'}),list=h('div');
 const draw=()=>{$$('button',t1).forEach((b,i)=>b.setAttribute('aria-pressed',i===m+1));t2.innerHTML='';if(m>=0)['Semua submateri',...SB[m]].forEach((x,i)=>{const b=h('button',{textContent:x,onclick:()=>{sb=i-1;draw()}});b.setAttribute('aria-pressed',i===sb+1);t2.append(b)});
-const L=B.filter(q=>(m<0||q.t===m)&&(sb<0||q.s===sb));info.textContent=L.length+' soal tersedia.';list.innerHTML='';
+const A0=B.filter(q=>(m<0||q.t===m)&&(sb<0||q.s===sb)),L=A0.length>20?sh(A0).slice(0,20):A0;info.textContent=L.length+' soal ditampilkan dari '+A0.length+' tersedia (maksimal 20 per latihan).';list.innerHTML='';
 L.forEach(q=>{const c=h('div',{className:'cd'}),bx=h('div'),fb=h('div');drawQ(q,bx,null,'p'+q.id);const bt=h('button',{className:'btn',textContent:'Periksa'});bt.onclick=()=>{const v=read(q,bx);if(!answered(q,v)){fb.className='fb n';fb.textContent='Pilih jawaban dulu.';return}const g=ok(q,v);fb.className='fb '+(g?'y':'n');if(g){cmb++;const x=S.get();x.ok=(x.ok||0)+1;S.set(x);gain(2,bt)}else cmb=0;fb.textContent=(g?'Benar! ':'Hampir! ')+q.e+(g&&cmb>1?' Beruntun '+cmb+' kali.':'')};c.append(h('small',{className:'mu',textContent:SN[q.t]+' · '+SB[q.t][q.s]+' · '+q.l+' · '+q.y}),bx,bt,fb);list.append(c)})};
-['Semua modul',...SN].forEach((x,i)=>t1.append(h('button',{textContent:x,onclick:()=>{m=i-1;sb=-1;draw()}})));r.append(t1,t2,info,list);draw()}
+['Semua modul',...SN].forEach((x,i)=>t1.append(h('button',{textContent:x,onclick:()=>{m=i-1;sb=-1;draw()}})));r.append(t1,t2,info,h('button',{className:'btn g',textContent:'Acak soal lain',onclick:()=>draw()}),list);draw()}
 const YT=q=>'https://www.youtube.com/results?search_query='+encodeURIComponent(q);
 const lnk=(u,t)=>h('a',{className:'btn g',href:u,target:'_blank',rel:'noopener noreferrer',textContent:t});
 function LABX(){return h('div',{className:'cd tip'},h('b',{textContent:'Lab HTML lanjutan: Hyper Sheets'}),h('p',{className:'mu',textContent:'Latihan HTML bertahap di situs eksternal. Saya belum bisa membuka halaman ini untuk memeriksa isinya, jadi coba dulu sebelum dipakai di kelas.'}),lnk('https://learnhypersheets.com/learn/html','Buka Hyper Sheets: HTML'))}
@@ -247,17 +248,16 @@ const JL=[['Langkah 1: Algoritma dan flowchart (Modul 1)','Mulai dari konsep alu
 JL.forEach(x=>{const c=h('div',{className:'cd'});c.append(h('b',{textContent:x[0]}),h('p',{className:'mu',textContent:x[1]}));x[2].forEach(y=>c.append(lnk(y[1],y[0])));r.append(c)});
 r.append(h('div',{className:'cd tip'},h('b',{textContent:'Setelah menonton'}),h('p',{textContent:'Tulis ulang contoh dari video di HTML Playground, lalu kerjakan latihan submateri yang sesuai.'}),h('a',{className:'btn',href:'#lab',textContent:'Ke Laboratorium'}),h('a',{className:'btn g',href:'#latihan',textContent:'Ke Latihan'})),h('p',{className:'mu',textContent:'Dua kanal di atas dikutip dari daftar rujukan RPS mata kuliah pemrograman web. Dua video flowchart dipakai pada LMS SPADA Kemdiktisaintek.'}))}
 function ujian(r){r.append(h('h1',{textContent:'Simulasi Ujian'}));
-const have={};EXB.forEach(q=>{have[q.t+q.l]=(have[q.t+q.l]||0)+1});let rows='',tot=0,mm=0;M.forEach((m,i)=>{rows+='<tr><td>'+m.n+'</td>'+LV.map(l=>{tot+=have[i+l]||0;if((have[i+l]||0)!==TG[i][l])mm++;return '<td>'+(have[i+l]||0)+' / '+TG[i][l]+'</td>'}).join('')+'</tr>'});
-const c=h('div',{className:'cd'});c.innerHTML='<b>Pemeriksa distribusi soal (tersedia / target resmi)</b><div class="wrap"><table><tr><th>Modul</th><th>C1-C2</th><th>C3</th><th>C4-C6</th></tr>'+rows+'</table></div><p class="'+(tot===55&&!mm?'':'warn')+'">'+(tot===55&&!mm?'Bank simulasi berisi tepat 55 soal dan sesuai matriks resmi (tersedia sama dengan target).':'Bank simulasi belum sesuai matriks: '+tot+' soal, '+mm+' sel berbeda.')+' Timer 60 menit. Pembahasan tampil setelah dikumpulkan.</p>';r.append(c);
-r.append(h('p',{className:'mu',textContent:'Pembahasan baru tampil setelah ujian dikumpulkan. Hasil disimpan lokal di browser dan bukan rekam nilai resmi sekolah.'}),h('button',{className:'btn',textContent:'Mulai Simulasi',onclick:()=>{if(confirm('Mulai ujian sekarang? Waktu 60 menit.'))start(r)}}))}
-function start(r){const Q=sh(EXB),A=Q.map(()=>null),F=Q.map(()=>false);let i=0,left=3600,fin=false;r.innerHTML='';
+const c=h('div',{className:'cd'});c.innerHTML='<b>Materi yang akan dikerjakan</b><ul>'+M.map((m,i)=>'<li><b>Modul '+(i+1)+': '+m.n+'</b><br><span class="mu">'+SB[i].join(', ')+'</span></li>').join('')+'</ul><p class="mu">Pembahasan baru tampil setelah ujian dikumpulkan. Hasil disimpan lokal di browser dan bukan rekam nilai resmi sekolah.</p>';r.append(c);
+const k=h('div',{className:'cd'});k.append(h('b',{textContent:'Simulasi Acak 20 Soal'}),h('p',{className:'mu',textContent:'Untuk cek cepat. 20 soal objektif diambil acak dari bank soal (4 soal tiap modul), berbeda setiap kali dimulai. Dinilai otomatis, waktu 30 menit, hasil dirinci per modul dan level kognitif. Tanpa soal uraian.'}),h('button',{className:'btn',textContent:'Mulai Simulasi',onclick:e=>ask('Mulai simulasi acak 20 soal? Waktu 30 menit.',()=>start(r),e.currentTarget)}));r.append(k);uj2(r)}
+function start(r){const Q=sh(M.flatMap((m,k)=>sh(EXB.filter(q=>q.t===k)).slice(0,4))),A=Q.map(()=>null),F=Q.map(()=>false);let i=0,left=1800,fin=false;r.innerHTML='';
 const tm=h('span',{className:'tm'}),msg=h('span',{className:'warn'}),nav=h('div',{className:'grid'}),bx=h('div',{className:'cd'});
 r.append(h('div',{className:'cd'},h('span',{textContent:'Sisa waktu: '}),tm,document.createTextNode(' '),msg),nav,bx);
 const save=()=>{A[i]=read(Q[i],bx)};
 const fm=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
 const dn=()=>A.filter((v,j)=>answered(Q[j],v)).length;
 const draw=()=>{nav.innerHTML='';Q.forEach((q,j)=>{const b=h('button',{textContent:j+1});b.setAttribute('aria-label','Soal '+(j+1)+(answered(q,A[j])?', terjawab':', belum')+(F[j]?', ditandai':''));b.className=(answered(q,A[j])?'a ':'')+(F[j]?'f ':'')+(j===i?'c':'');b.onclick=()=>{save();i=j;draw()};nav.append(b)});
-bx.innerHTML='';const q=h('div');drawQ(Q[i],q,A[i],'x'+i);bx.append(h('small',{className:'mu',textContent:'Soal '+(i+1)+' dari '+Q.length+' · terjawab '+dn()}),q,h('button',{className:'btn g',textContent:'Sebelumnya',disabled:i===0,onclick:()=>{save();i--;draw()}}),h('button',{className:'btn g',textContent:'Berikutnya',disabled:i===Q.length-1,onclick:()=>{save();i++;draw()}}),h('button',{className:'btn g',textContent:F[i]?'Hapus tanda':'Tandai soal',onclick:()=>{save();F[i]=!F[i];draw()}}),h('button',{className:'btn',textContent:'Kumpulkan',onclick:()=>{save();if(confirm('Kumpulkan sekarang? Terjawab '+dn()+' dari '+Q.length+'.'))end()}}))};
+bx.innerHTML='';const q=h('div');drawQ(Q[i],q,A[i],'x'+i);bx.append(h('small',{className:'mu',textContent:'Soal '+(i+1)+' dari '+Q.length+' · terjawab '+dn()}),q,h('button',{className:'btn g',textContent:'Sebelumnya',disabled:i===0,onclick:()=>{save();i--;draw()}}),h('button',{className:'btn g',textContent:'Berikutnya',disabled:i===Q.length-1,onclick:()=>{save();i++;draw()}}),h('button',{className:'btn g',textContent:F[i]?'Hapus tanda':'Tandai soal',onclick:()=>{save();F[i]=!F[i];draw()}}),h('button',{className:'btn',textContent:'Kumpulkan',onclick:e=>{save();ask('Kumpulkan sekarang? Terjawab '+dn()+' dari '+Q.length+'.',()=>end(),e.currentTarget)}}))};
 const end=()=>{if(fin)return;fin=true;clearInterval(TMR);r.innerHTML='';let b=0;const bt={},bl={};Q.forEach((q,j)=>{const g=ok(q,A[j]);if(g)b++;[[bt,'Modul '+(q.t+1)],[bl,q.l]].forEach(([o,k])=>{o[k]=o[k]||[0,0];o[k][1]++;if(g)o[k][0]++})});
 const sc=Math.round(b/Q.length*100),x=S.get();x.hist=[...(x.hist||[]),{d:new Date().toISOString().slice(0,10),s:sc}].slice(-10);x.xp=(x.xp||0)+b*3;S.set(x);
 const tbl=o=>'<table><tr><th>Kategori</th><th>Benar</th></tr>'+Object.entries(o).map(([k,v])=>'<tr><td>'+k+'</td><td>'+v[0]+' / '+v[1]+'</td></tr>').join('')+'</table>';
@@ -266,7 +266,143 @@ const weak=Object.entries(bt).filter(([k,v])=>v[0]<v[1]).map(([k])=>k);r.append(
 Q.forEach((q,j)=>{const g=ok(q,A[j]);r.append(h('div',{className:'cd'},h('b',{textContent:(j+1)+'. '+q.q}),h('p',{className:'fb '+(g?'y':'n'),textContent:(g?'Benar. ':answered(q,A[j])?'Salah. ':'Tidak dijawab. ')+q.e})))});
 r.append(h('button',{className:'btn',textContent:'Ulangi Simulasi',onclick:()=>{r.innerHTML='';ujian(r)}}))};
 const tick=()=>{left--;tm.textContent=fm(Math.max(left,0));if(left===300)msg.textContent='Sisa 5 menit.';if(left<=0){save();end()}};tm.textContent=fm(left);TMR=setInterval(tick,1000);draw()}
-const V={beranda:home,materi,lab,latihan,video,ujian};
+/* ===== TAMBAHAN: Simulasi Flowchart (easy-medium, bergambar) ===== */
+const flow=(()=>{
+const shf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+/* ===== Generator flowchart SVG ===== */
+const W=30,G=22,MK='<defs><marker id="mk" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="mk" d="M0,0L10,5L0,10z"/></marker></defs>';
+const T=s=>['t',s],IO=s=>['io',s],P=s=>['p',s];
+const nd=(k,x,y,t,w)=>{const l=x-w/2,r=x+w/2;return(k=='t'?`<rect class="s" x="${l}" y="${y}" width="${w}" height="${W}" rx="15"/>`:k=='io'?`<polygon class="s" points="${l},${y+W} ${l+14},${y} ${r},${y} ${r-14},${y+W}"/>`:`<rect class="s" x="${l}" y="${y}" width="${w}" height="${W}"/>`)+`<text x="${x}" y="${y+W/2}">${t}</text>`};
+const dc=(x,y,t)=>`<polygon class="s dc" points="${x},${y} ${x+70},${y+28} ${x},${y+56} ${x-70},${y+28}"/><text class="dt" x="${x}" y="${y+28}">${t}</text>`;
+const ar=d=>`<path class="a" d="${d}" marker-end="url(#mk)"/>`,ln=d=>`<path class="a" d="${d}"/>`,lb=(x,y,t)=>`<text class="l" x="${x}" y="${y}">${t}</text>`,dot=(x,y)=>`<circle class="dot" cx="${x}" cy="${y}" r="3"/>`;
+const ch=(ns,x,y,w)=>{let s='',b=y;ns.forEach((n,i)=>{if(i){s+=ar(`M${x},${b}V${b+G}`);b+=G}s+=nd(n[0],x,b,n[1],w);b+=W});return[s,b]};
+const sv=(s,hh)=>`<svg class="fl" viewBox="0 0 340 ${hh}" role="img" aria-label="Gambar flowchart">${MK}${s}</svg>`;
+function FC(p){const lp=!!p.body,x=lp?120:170;let[s,b]=ch(p.pre,x,6,130);
+if(!lp){const D=b+G,mid=D+28,ty=mid+G;s+=ar(`M${x},${b}V${D}`)+dc(x,D,p.d);const cs=[[p.yes,75,'Ya',100],[p.no,265,'Tidak',240]],bs=[],tails=[];
+cs.forEach(([n,cx,t,ex])=>{s+=lb((ex+cx)/2,mid-10,t);if(n.length){const[c,bb]=ch(n,cx,ty,120);s+=ar(`M${ex},${mid}H${cx}V${ty}`)+c;bs.push(bb);tails.push(`M${cx},${bb}V@H${x}`)}else{bs.push(mid);tails.push(`M${ex},${mid}H${cx}V@H${x}`)}});
+const m=Math.max(...bs)+G;tails.forEach(t=>s+=ln(t.replace('@',m)));s+=dot(x,m)+ar(`M${x},${m}V${m+G}`);const[c2,b2]=ch(p.post,x,m+G,130);return sv(s+c2,b2+8)}
+const jy=b+10,D=b+26,mid=D+28;s+=ln(`M120,${b}V${jy}`)+dot(120,jy)+ar(`M120,${jy}V${D}`)+dc(120,D,p.d)+ar(`M120,${D+56}V${D+56+G}`)+lb(136,D+56+11,'Ya');
+const[c,bb]=ch(p.body,120,D+56+G,130);s+=c+ar(`M55,${bb-15}H12V${jy}H117`)+ar(`M190,${mid}H270V${mid+G}`)+lb(230,mid-10,'Tidak');
+const[c2,b2]=ch(p.post,270,mid+G,110);return sv(s+c2,Math.max(bb,b2)+8)}
+const END=[T('Selesai')];
+const F={};
+/* flowchart linear tanpa decision */
+F.luas=sv(...(()=>{const[s,b]=ch([T('Mulai'),IO('BACA p'),IO('BACA l'),P('luas ← p × l'),IO('TULIS luas'),T('Selesai')],170,6,130);return[s,b+8]})());
+F.sym=sv(dc(170,6,'x > 0?'),70);
+F.gg=FC({pre:[T('Mulai'),IO('BACA n')],d:'n MOD 2 = 0?',yes:[IO('TULIS Genap')],no:[IO('TULIS Ganjil')],post:END});
+F.lulus=FC({pre:[T('Mulai'),IO('BACA nilai')],d:'nilai ≥ 75?',yes:[IO('TULIS Lulus')],no:[IO('TULIS Remedial')],post:END});
+F.x10=FC({pre:[T('Mulai'),IO('BACA x')],d:'x > 10?',yes:[P('y ← x - 5')],no:[P('y ← x + 5')],post:[IO('TULIS y'),...END]});
+F.disk=FC({pre:[T('Mulai'),IO('BACA belanja'),P('diskon ← 0')],d:'belanja ≥ 100000?',yes:[P('diskon ← 10')],no:[],post:[IO('TULIS diskon'),...END]});
+F.max=FC({pre:[T('Mulai'),IO('BACA a'),IO('BACA b')],d:'a > b?',yes:[IO('TULIS a')],no:[IO('TULIS b')],post:END});
+F.sum=FC({pre:[T('Mulai'),P('i ← 1 ; s ← 0')],d:'i ≤ 3?',body:[P('s ← s + i'),P('i ← i + 1')],post:[IO('TULIS s'),...END]});
+F.pow=FC({pre:[T('Mulai'),P('n ← 3 ; t ← 1')],d:'n > 0?',body:[P('t ← t × 2'),P('n ← n - 1')],post:[IO('TULIS t'),...END]});
+F.cnt=FC({pre:[T('Mulai'),P('i ← 1')],d:'i ≤ 4?',body:[IO('TULIS i'),P('i ← i + 2')],post:END});
+F.inf=FC({pre:[T('Mulai'),P('i ← 1')],d:'i ≤ 3?',body:[IO('TULIS i')],post:END});
+/* ===== Bank soal: easy-medium ===== */
+const C1='C1-C2',C3='C3';
+const QS=[
+{l:C1,f:F.sym,q:'Simbol belah ketupat pada gambar berfungsi sebagai…',o:['Keputusan (Ya/Tidak)','Awal program','Input data','Proses hitung'],a:0,e:'Belah ketupat adalah decision: satu pertanyaan dengan dua jalur keluar, Ya dan Tidak.'},
+{l:C1,f:F.luas,q:'Tujuan flowchart di atas adalah…',o:['Menghitung luas persegi panjang','Menghitung keliling persegi','Membandingkan dua bilangan','Mengulang perhitungan'],a:0,e:'Dua input (p dan l) dikalikan pada simbol proses, lalu hasilnya ditampilkan.'},
+{l:C1,f:F.luas,q:'Jika p = 5 dan l = 4, nilai yang ditampilkan adalah…',t:'num',a:20,e:'luas ← 5 × 4 = 20.'},
+{l:C1,f:F.gg,q:'Jika n = 7, output flowchart adalah…',o:['Ganjil','Genap','7','Tidak ada output'],a:0,e:'7 MOD 2 = 1, bukan 0, sehingga mengikuti jalur Tidak dan menampilkan Ganjil.'},
+{l:C1,f:F.lulus,q:'Jika nilai = 75, output flowchart adalah…',o:['Lulus','Remedial','75','Tidak ada output'],a:0,e:'Simbol ≥ berarti lebih besar atau sama dengan. 75 ≥ 75 benar, jadi jalur Ya.'},
+{l:C1,f:F.max,q:'Jika a = 4 dan b = 9, nilai yang ditampilkan adalah…',t:'num',a:9,e:'4 > 9 salah, jalur Tidak, sehingga TULIS b = 9. Flowchart ini mencari nilai terbesar dari dua bilangan.'},
+{l:C3,f:F.x10,q:'Jika x = 12, nilai y yang ditampilkan adalah…',t:'num',a:7,e:'12 > 10 benar, jalur Ya: y ← 12 - 5 = 7.'},
+{l:C3,f:F.disk,q:'Jika belanja = 85000, diskon yang ditampilkan adalah…',o:['0','10','85000','Error'],a:0,e:'85000 ≥ 100000 salah. Jalur Tidak langsung ke penggabungan, diskon tetap bernilai awal yaitu 0.'},
+{l:C3,f:F.sum,q:'Nilai s yang ditampilkan flowchart di atas adalah…',t:'num',a:6,e:'i=1: s=1. i=2: s=3. i=3: s=6. i=4: i ≤ 3 salah, loop berhenti, TULIS s = 6.'},
+{l:C3,f:F.pow,q:'Nilai t yang ditampilkan flowchart di atas adalah…',t:'num',a:8,e:'Putaran 1: t=2, n=2. Putaran 2: t=4, n=1. Putaran 3: t=8, n=0. Lalu n > 0 salah, TULIS t = 8.'},
+{l:C3,f:F.cnt,q:'Simbol TULIS i dijalankan sebanyak…',o:['2 kali','4 kali','3 kali','1 kali'],a:0,e:'i=1 tampil, i menjadi 3, tampil lagi, i menjadi 5 sehingga i ≤ 4 salah. Total 2 kali.'},
+{l:C3,f:F.inf,q:'Masalah pada flowchart ini adalah…',o:['Loop tidak pernah berhenti karena i tidak bertambah','Tidak ada simbol Mulai','Decision tidak punya jalur Ya','Output tidak pernah ditampilkan'],a:0,e:'Nilai i tetap 1, sehingga i ≤ 3 selalu benar. Tambahkan proses i ← i + 1 di dalam loop.'}
+];
+/* ===== Aplikasi ===== */
+let m;
+function intro(){clearInterval(TMR);m.innerHTML='';const b=S.get().fcbest;
+const hero=h('div',{className:'hero'});hero.innerHTML='<h1>Simulasi Flowchart</h1><p>12 soal level mudah sampai sedang (C1-C3). Setiap soal punya gambar flowchart. Waktu 15 menit.</p>';
+hero.append(h('button',{className:'btn w',textContent:'Mulai Simulasi',onclick:start}));m.append(hero);
+const c=h('div',{className:'cd'});c.innerHTML='<b>Ingat dulu simbolnya</b><table><tr><th>Simbol</th><th>Fungsi</th></tr><tr><td>Oval</td><td>Mulai / Selesai</td></tr><tr><td>Jajar genjang</td><td>Input / Output (BACA, TULIS)</td></tr><tr><td>Persegi panjang</td><td>Proses (hitung, isi variabel)</td></tr><tr><td>Belah ketupat</td><td>Keputusan Ya / Tidak</td></tr></table><p class="mu">Tips: telusuri flowchart dengan data contoh, catat nilai variabel setiap langkah. Pada loop, perhatikan kapan kondisi menjadi salah.</p>';m.append(c);
+if(b!==undefined)m.append(h('p',{className:'mu',textContent:'Skor terbaik di perangkat ini: '+b}))}
+function start(){const Q=shf(QS).map(q=>{if(q.t==='num')return{...q};const z=shf(q.o.map((t,k)=>[t,k===q.a]));return{...q,o:z.map(x=>x[0]),a:z.findIndex(x=>x[1])}});
+const A=Q.map(()=>null),Fg=Q.map(()=>false);let i=0,left=900,fin=false;m.innerHTML='';
+const tm=h('span',{className:'tm'}),msg=h('span',{className:'warn'}),nav=h('div',{className:'grid'}),bx=h('div',{className:'cd'});
+m.append(h('div',{className:'cd'},h('span',{textContent:'Sisa waktu: '}),tm,document.createTextNode(' '),msg),nav,bx);
+const fm=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+const rd=()=>{const q=Q[i];if(q.t==='num'){const v=$('input',bx).value;return v===''?null:+v}const k=$('input:checked',bx);return k?+k.value:null};
+const save=()=>{A[i]=rd()},dn=()=>A.filter(v=>v!==null).length;
+const draw=()=>{nav.innerHTML='';Q.forEach((q,j)=>{const b=h('button',{textContent:j+1});b.setAttribute('aria-label','Soal '+(j+1)+(A[j]!==null?', terjawab':', belum')+(Fg[j]?', ditandai':''));b.className=(A[j]!==null?'a ':'')+(Fg[j]?'f ':'')+(j===i?'c':'');b.onclick=()=>{save();i=j;draw()};nav.append(b)});
+const q=Q[i];bx.innerHTML='';bx.append(h('small',{className:'mu',textContent:'Soal '+(i+1)+' dari '+Q.length+' · terjawab '+dn()}));const f=h('div',{className:'fq'});f.innerHTML=q.f;bx.append(f,h('p',{className:'qt',textContent:q.q}));
+if(q.t==='num'){const n=h('input',{type:'number',value:A[i]===null?'':A[i]});n.setAttribute('aria-label','Jawaban angka');bx.append(n)}
+else q.o.forEach((o,j)=>{const n=h('input',{type:'radio',name:'q',value:j});n.checked=A[i]===j;bx.append(h('label',{className:'op'},n,document.createTextNode(' '+o)))});
+bx.append(h('div',{},h('button',{className:'btn g',textContent:'Sebelumnya',disabled:i===0,onclick:()=>{save();i--;draw()}}),h('button',{className:'btn g',textContent:'Berikutnya',disabled:i===Q.length-1,onclick:()=>{save();i++;draw()}}),h('button',{className:'btn g',textContent:Fg[i]?'Hapus tanda':'Tandai soal',onclick:()=>{save();Fg[i]=!Fg[i];draw()}}),h('button',{className:'btn',textContent:'Kumpulkan',onclick:e=>{save();ask('Kumpulkan sekarang? Terjawab '+dn()+' dari '+Q.length+'.',()=>end(),e.currentTarget)}})))};
+const end=()=>{if(fin)return;fin=true;clearInterval(TMR);m.innerHTML='';let b=0;const lv={};
+Q.forEach((q,j)=>{const g=A[j]===q.a;if(g)b++;lv[q.l]=lv[q.l]||[0,0];lv[q.l][1]++;if(g)lv[q.l][0]++});
+const sc=Math.round(b/Q.length*100),x=S.get();x.fcbest=Math.max(x.fcbest||0,sc);x.xp=(x.xp||0)+b*3;S.set(x);
+const c=h('div',{className:'cd'});c.innerHTML='<h2>Skor: '+sc+'</h2><p>Benar '+b+' dari '+Q.length+' soal, tidak dijawab '+(Q.length-dn())+'.</p><table><tr><th>Level</th><th>Benar</th></tr>'+Object.entries(lv).map(([k,v])=>'<tr><td>'+k+'</td><td>'+v[0]+' / '+v[1]+'</td></tr>').join('')+'</table>';m.append(c,h('h2',{textContent:'Pembahasan'}));
+Q.forEach((q,j)=>{const g=A[j]===q.a,box=h('div',{className:'cd'}),f=h('div',{className:'fq'});f.innerHTML=q.f;
+const ya=A[j]===null?'tidak dijawab':q.t==='num'?A[j]:q.o[A[j]],kb=q.t==='num'?q.a:q.o[q.a];
+box.append(h('b',{textContent:(j+1)+'. '+q.q}),f,h('div',{className:'fb '+(g?'y':'n'),textContent:(g?'Benar. ':'Salah. ')+'Jawabanmu: '+ya+(g?'':'. Jawaban benar: '+kb)+'. '+q.e}));m.append(box)});
+m.append(h('button',{className:'btn',textContent:'Ulangi (soal diacak)',onclick:start}),h('button',{className:'btn g',textContent:'Beranda',onclick:intro}))};
+TMR=setInterval(()=>{left--;tm.textContent=fm(Math.max(left,0));if(left===300)msg.textContent='Sisa 5 menit.';if(left<=0){save();end()}},1000);tm.textContent=fm(left);draw()}
+return r=>{m=r;intro()};
+})();
+/* ===== TAMBAHAN: Paket Ujian 20 Pilihan Ganda + 5 Uraian ===== */
+const PG2=NB([
+[0,C1,'mc','Simbol oval (terminator) pada flowchart dipakai untuk…',['Awal dan akhir alur','Input dan output','Proses hitung','Keputusan'],0,'Oval adalah terminator untuk MULAI dan SELESAI.'],
+[0,C1,'match','Jodohkan simbol flowchart dengan bentuk pseudocode-nya.',[['Jajar genjang','BACA / TULIS'],['Persegi panjang','x ← x + 1'],['Belah ketupat','JIKA ... MAKA'],['Oval','MULAI / SELESAI']],0,'Input/output = BACA/TULIS, proses = penugasan, decision = JIKA, terminator = MULAI/SELESAI.'],
+[0,C3,'mc','a ← 6; b ← 4; JIKA a > b MAKA TULIS a LAINNYA TULIS b. Output yang tampil…',['6','4','10','2'],0,'6 > 4 benar sehingga TULIS a, yaitu 6.'],
+[0,C3,'mc','k ← 10; SELAMA k > 4 LAKUKAN: k ← k - 3; AKHIR SELAMA; TULIS k. Output yang tampil…',['4','7','1','10'],0,'k menjadi 7, lalu 4. Saat k = 4, k > 4 salah sehingga loop berhenti dan k = 4 ditulis.'],
+[0,C3,'mc','Data 5, 12, 8, 3. Algoritma maksimum menganggap 5 sebagai awal. Nilai maksimum akhirnya…',['12','5','8','28'],0,'Maksimum diperbarui ke 12 dan tidak berubah oleh 8 maupun 3.'],
+[0,C4,'multi','Pintu otomatis terbuka jika ADA_KARTU OR ADA_ORANG. Pilih semua kondisi yang membuat pintu TERBUKA.',['Ada kartu, tidak ada orang','Tidak ada kartu, ada orang','Ada kartu dan ada orang','Tidak ada kartu dan tidak ada orang'],[0,1,2],'OR benar bila salah satu atau semuanya benar; hanya salah jika keduanya salah.'],
+[1,C1,'mc','Tag untuk judul bagian tingkat kedua (di bawah judul utama) adalah…',['<h2>','<h1>','<h6>','<head>'],0,'<h2> adalah heading tingkat kedua.'],
+[1,C3,T_,'Pernyataan: menulis <br><br><br> berulang adalah cara tepat untuk memisahkan paragraf.',YN,1,'Gunakan <p> baru untuk paragraf; <br> hanya memutus baris.'],
+[1,C4,'mc','Halaman: judul utama, paragraf alamat dua baris, garis pemisah, lalu subjudul kontak. Urutan tag yang tepat…',['<h1>, <p> dengan <br>, <hr>, <h2>','<h2>, <hr>, <p>, <h1>','<p>, <h1>, <br>, <hr>','<hr>, <h1>, <h2>, <p>'],0,'Judul, paragraf dengan pindah baris, pemisah, lalu subjudul.'],
+[2,C1,'mc','Tag <strong> pada umumnya bermakna…',['Teks penting (tampil tebal)','Teks miring','Teks dicoret','Teks disorot'],0,'<strong> menandai teks penting dan tampil tebal.'],
+[2,C3,'mc','Kode yang menampilkan x² + y² adalah…',['x<sup>2</sup> + y<sup>2</sup>','x<sub>2</sub> + y<sub>2</sub>','x<s>2</s> + y<s>2</s>','x2 + y2'],0,'Pangkat memakai superscript.'],
+[2,C3,'mc','<p><em><mark>Awas</mark></em></p> menampilkan teks…',['Miring dengan latar sorot','Tebal dan dicoret','Hanya disorot','Subscript'],0,'<em> memiringkan dan <mark> menyorot.'],
+[3,C1,'mc','Tautan ke tentang.html yang berada di folder yang sama memakai href…',['tentang.html','http://tentang','#tentang.html','mailto:tentang.html'],0,'Alamat relatif cukup menulis nama file.'],
+[3,C3,'mc','Atribut yang dianjurkan agar tautan terbuka di tab baru secara aman…',['target="_blank" rel="noopener noreferrer"','target="new" rel="open"','href="_blank"','open="tab"'],0,'target="_blank" dipasangkan dengan rel="noopener noreferrer".'],
+[3,C3,T_,'Pernyataan: tautan ke bagian halaman butuh elemen tujuan ber-id yang sama dengan nama setelah tanda #.',YN,0,'href="#kontak" menuju elemen ber-id="kontak".'],
+[3,C4,'mc','Logo sekolah (<img>) harus bisa diklik menuju beranda.html. Penulisan yang tepat…',['<a href="beranda.html"><img src="logo.png" alt="Logo"></a>','<img href="beranda.html" src="logo.png">','<a src="beranda.html">logo.png</a>','<img><a href="beranda.html"></a>'],0,'Gambar diletakkan di dalam <a> agar menjadi tautan.'],
+[4,C1,'mc','Tag <td> pada tabel dipakai untuk…',['Sel data','Sel header','Baris','Judul tabel'],0,'<td> adalah table data (sel isi).'],
+[4,C3,'mc','Tabel 4 baris dengan tiap baris 3 sel (tanpa penggabungan) memiliki jumlah sel…',['12','7','9','4'],0,'4 × 3 = 12 sel.'],
+[4,C4,'mc','Baris 1: A (rowspan="2"), B, C. Baris 2: D, E. Jumlah kolom tabel…',['3','2','4','5'],0,'Baris 1 punya 3 kolom. Di baris 2 kolom 1 diisi A, sehingga D dan E menempati kolom 2 dan 3.'],
+[4,C4,'multi','Baris 1: Kelas (rowspan="2"), Absensi (colspan="3"). Baris 2: Hadir, Izin, Alpa. Pilih semua pernyataan yang benar.',['Tabel memiliki 4 kolom','Sel Absensi menempati 3 kolom','Baris 2 memiliki 4 sel','Sel Kelas menempati 2 baris'],[0,1,3],'Kolom = 1 + 3 = 4; baris 2 hanya 3 sel karena kolom 1 ditempati Kelas.']
+],'V');
+const UR=[
+{m:0,q:'Perhatikan pseudocode berikut:\ni ← 1\ns ← 0\nSELAMA i ≤ 4 LAKUKAN\n    s ← s + i\n    i ← i + 1\nAKHIR SELAMA\nTULIS s\nBuatlah tabel penelusuran nilai i dan s pada tiap putaran, lalu tuliskan output dan alasan loop berhenti.',k:'Putaran 1: i=1, s=1\nPutaran 2: i=2, s=3\nPutaran 3: i=3, s=6\nPutaran 4: i=4, s=10\nSetelah itu i menjadi 5, kondisi i ≤ 4 salah sehingga loop berhenti.\nOutput: 10',r:['Putaran 1 benar (i=1, s=1)','Putaran 2 dan 3 benar (s=3 dan s=6)','Putaran 4 benar (s=10)','Output akhir 10','Alasan berhenti: i menjadi 5 sehingga i ≤ 4 salah']},
+{m:1,q:'Tulislah kode HTML halaman profil: judul utama "SMK Telkom Sidoarjo", satu paragraf alamat dua baris (Jl. Contoh No. 1 dan Sidoarjo), garis pemisah, lalu subjudul "Jurusan" satu tingkat di bawah judul utama.',k:'<h1>SMK Telkom Sidoarjo</h1>\n<p>Jl. Contoh No. 1<br>Sidoarjo</p>\n<hr>\n<h2>Jurusan</h2>',r:['<h1> untuk judul utama','<p> untuk paragraf alamat','<br> memisahkan dua baris alamat (tanpa tag penutup)','<hr> sebagai garis pemisah','<h2> untuk subjudul dan tag ditutup dengan benar']},
+{m:2,q:'Tulislah kode HTML untuk tiga baris: (1) rumus air H2O dengan angka 2 turun; (2) luas 5 m² dengan angka 2 naik; (3) harga lama 50.000 dicoret dan harga baru 40.000 dicetak tebal.',k:'<p>Rumus air: H<sub>2</sub>O</p>\n<p>Luas: 5 m<sup>2</sup></p>\n<p><s>50.000</s> <b>40.000</b></p>',r:['<sub> untuk angka 2 pada H2O','<sup> untuk angka 2 pada m²','<s> (atau <del>) untuk harga lama','<b> (atau <strong>) untuk harga baru','Tag dibuka dan ditutup dengan benar']},
+{m:3,q:'Tulislah kode HTML untuk: (1) tautan ke https://example.com yang terbuka di tab baru, (2) tautan email ke guru@sekolah.id, dan (3) tautan "Ke Kontak" yang melompat ke bagian halaman ber-id kontak, lengkap dengan elemen tujuannya.',k:'<a href="https://example.com" target="_blank" rel="noopener noreferrer">Situs</a>\n<a href="mailto:guru@sekolah.id">Email</a>\n<a href="#kontak">Ke Kontak</a>\n<h2 id="kontak">Kontak</h2>',r:['Tautan eksternal memakai <a href="https://...">','target="_blank" (lebih baik dengan rel="noopener noreferrer")','Tautan email memakai href="mailto:..."','Tautan internal memakai href="#kontak"','Elemen tujuan memiliki id="kontak"']},
+{m:4,q:'Tulislah kode HTML tabel berjudul "Jadwal": baris 1 berisi sel header "Hari" yang menempati 2 baris dan sel header "Jam" yang menempati 2 kolom; baris 2 berisi sel "Mulai" dan "Selesai". Berapa jumlah kolom tabel tersebut?',k:'<table border="1">\n<caption>Jadwal</caption>\n<tr><th rowspan="2">Hari</th><th colspan="2">Jam</th></tr>\n<tr><td>Mulai</td><td>Selesai</td></tr>\n</table>\nJumlah kolom: 3 (Hari 1 kolom + Jam 2 kolom).',r:['<table> dan <tr> tersusun benar','<caption> untuk judul tabel','rowspan="2" pada sel Hari','colspan="2" pada sel Jam','Baris 2 hanya dua sel dan jumlah kolom = 3']}
+];
+function uj2(r){const c=h('div',{className:'cd tip'});c.append(h('b',{textContent:'Ujian Lengkap: 20 PG + 5 Uraian'}),h('p',{className:'mu',textContent:'Untuk latihan menjelang ujian sebenarnya. Paket soal tetap (urutan diacak): 20 pilihan ganda ditambah 5 uraian, yaitu menulis kode dan menelusuri alur. Waktu 60 menit. Bobot PG 70, uraian 30. Uraian dinilai sendiri memakai kunci dan rubrik setelah dikumpulkan.'}),h('button',{className:'btn',textContent:'Mulai Ujian',onclick:e=>ask('Mulai ujian lengkap 20 PG + 5 uraian? Waktu 60 menit.',()=>st2(r),e.currentTarget)}));r.append(c)}
+function st2(r){const Q=sh(PG2),L=Q.length,n=L+UR.length,A=Q.map(()=>null),U=UR.map(()=>'');let i=0,left=3600,fin=false;r.innerHTML='';
+const tm=h('span',{className:'tm'}),msg=h('span',{className:'warn'}),nav=h('div',{className:'grid'}),bx=h('div',{className:'cd'});
+r.append(h('div',{className:'cd'},h('span',{textContent:'Sisa waktu: '}),tm,document.createTextNode(' '),msg),nav,bx);
+const fm=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+const save=()=>{if(i>=L)U[i-L]=$('textarea',bx).value;else A[i]=read(Q[i],bx)};
+const done=j=>j<L?answered(Q[j],A[j]):U[j-L].trim()!=='';
+const dn=()=>{let k=0;for(let j=0;j<n;j++)if(done(j))k++;return k};
+const draw=()=>{nav.innerHTML='';for(let j=0;j<n;j++){const b=h('button',{textContent:j<L?j+1:'U'+(j-L+1)});b.setAttribute('aria-label',(j<L?'Soal '+(j+1):'Uraian '+(j-L+1))+(done(j)?', terjawab':', belum'));b.className=(done(j)?'a ':'')+(j===i?'c':'');b.onclick=()=>{save();i=j;draw()};nav.append(b)}
+bx.innerHTML='';const x=h('div');
+if(i>=L){const u=UR[i-L];bx.append(h('small',{className:'mu',textContent:'Uraian '+(i-L+1)+' dari '+UR.length+' · '+SN[u.m]+' · terjawab '+dn()+' dari '+n}));const p=h('p',{className:'qt'});p.style.whiteSpace='pre-wrap';p.textContent=u.q;const ta=h('textarea',{value:U[i-L]});ta.style.minHeight='190px';ta.setAttribute('aria-label','Jawaban uraian');x.append(p,ta)}
+else{bx.append(h('small',{className:'mu',textContent:'Soal '+(i+1)+' dari '+L+' · '+SN[Q[i].t]+' · '+Q[i].l+' · terjawab '+dn()+' dari '+n}));drawQ(Q[i],x,A[i],'w'+i)}
+bx.append(x,h('button',{className:'btn g',textContent:'Sebelumnya',disabled:i===0,onclick:()=>{save();i--;draw()}}),h('button',{className:'btn g',textContent:'Berikutnya',disabled:i===n-1,onclick:()=>{save();i++;draw()}}),h('button',{className:'btn',textContent:'Kumpulkan',onclick:e=>{save();ask('Kumpulkan sekarang? Terjawab '+dn()+' dari '+n+'.',()=>end(),e.currentTarget)}}))};
+const fmt=(q,v)=>v===null||v===undefined?'tidak dijawab':q.y==='match'?(v.some(Boolean)?v.join(' / '):'tidak dijawab'):q.y==='multi'?(v.length?v.map(k=>q.o[k]).join('; '):'tidak dijawab'):q.o[v];
+const key=q=>q.y==='match'?q.p.map(x=>x[0]+' → '+x[1]).join('; '):q.y==='multi'?q.a.map(k=>q.o[k]).join('; '):q.o[q.a];
+const end=()=>{if(fin)return;fin=true;clearInterval(TMR);r.innerHTML='';let b=0;const bt={};
+Q.forEach((q,j)=>{const g=ok(q,A[j]);if(g)b++;const k='Modul '+(q.t+1);bt[k]=bt[k]||[0,0];bt[k][1]++;if(g)bt[k][0]++});
+const pg=Math.round(b/L*700)/10,tr=UR.reduce((s,u)=>s+u.r.length,0),x=S.get();x.uj2=Math.max(x.uj2||0,Math.round(b/L*100));x.xp=(x.xp||0)+b*3;S.set(x);
+const sum=h('div',{className:'cd'}),tot=h('p',{className:'qt'});
+const upd=()=>{const c=$$('input.rb',r).filter(e=>e.checked).length,us=c/tr*30;tot.textContent='Nilai sementara: '+(pg+us).toFixed(1)+' / 100 (PG '+pg+' dari 70, uraian '+us.toFixed(1)+' dari 30)'};
+sum.innerHTML='<h2>Hasil Ujian Lengkap (20 PG + 5 Uraian)</h2><p>Pilihan ganda benar '+b+' dari '+L+'. Uraian: centang butir rubrik yang terpenuhi pada pembahasan di bawah, nilai akan ikut berubah.</p><table><tr><th>Modul (PG)</th><th>Benar</th></tr>'+Object.entries(bt).map(([k,v])=>'<tr><td>'+k+'</td><td>'+v[0]+' / '+v[1]+'</td></tr>').join('')+'</table>';sum.append(tot);upd();
+r.append(sum,h('h2',{textContent:'Pembahasan Uraian'}));
+UR.forEach((u,j)=>{const c=h('div',{className:'cd'}),q=h('b');q.style.whiteSpace='pre-wrap';q.textContent='U'+(j+1)+'. '+u.q;c.append(q,h('p',{className:'mu',textContent:'Jawabanmu:'}),h('pre',{textContent:U[j].trim()||'(tidak dijawab)'}),h('p',{className:'mu',textContent:'Kunci jawaban:'}),h('pre',{textContent:u.k}),h('p',{className:'qt',textContent:'Rubrik (1 poin tiap butir, centang yang terpenuhi):'}));u.r.forEach(t=>{const cb=h('input',{type:'checkbox',className:'rb'});cb.onchange=upd;c.append(h('label',{className:'op'},cb,document.createTextNode(' '+t)))});r.append(c)});
+r.append(h('h2',{textContent:'Pembahasan Pilihan Ganda'}));
+Q.forEach((q,j)=>{const g=ok(q,A[j]);r.append(h('div',{className:'cd'},h('b',{textContent:(j+1)+'. '+q.q}),h('p',{className:'fb '+(g?'y':'n'),textContent:(g?'Benar. ':'Salah. ')+'Jawabanmu: '+fmt(q,A[j])+(g?'. ':'. Kunci: '+key(q)+'. ')+q.e})))});
+r.append(h('button',{className:'btn',textContent:'Ulangi Ujian Lengkap',onclick:()=>st2(r)}),h('button',{className:'btn g',textContent:'Kembali ke Simulasi Ujian',onclick:()=>{r.innerHTML='';ujian(r)}}))};
+TMR=setInterval(()=>{left--;tm.textContent=fm(Math.max(left,0));if(left===300)msg.textContent='Sisa 5 menit.';if(left<=0){save();end()}},1000);tm.textContent=fm(left);draw()}
+function ask(msg,yes,btn){const p=btn.parentNode,o=$('.ask',p);if(o)o.remove();const d=h('div',{className:'fb n ask'});d.append(msg+' ',h('button',{className:'btn',textContent:'Ya',onclick:()=>{d.remove();yes()}}),h('button',{className:'btn g',textContent:'Batal',onclick:()=>d.remove()}));p.append(d)}
+const V={beranda:home,materi,lab,latihan,video,ujian,flow};
 function go(){clearInterval(TMR);const k=(location.hash||'#beranda').slice(1),m=V[k]?k:'beranda';$$('nav a').forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')==='#'+m));const r=$('#main');r.innerHTML='';V[m](r);window.scrollTo(0,0)}
 addEventListener('hashchange',go);go();
 </script>
